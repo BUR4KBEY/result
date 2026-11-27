@@ -22,6 +22,8 @@ Install the package using your preferred package manager. Here's an example usin
 pnpm add @burakbey/result
 ```
 
+Requires Node.js 22 or newer. The package ships both ES modules (`import`) and CommonJS (`require`) builds with TypeScript declarations for each.
+
 ## 📝 Examples
 
 ### Basic Usage
