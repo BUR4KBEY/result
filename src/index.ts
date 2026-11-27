@@ -3,7 +3,8 @@
  * Similar to Rust's Result type, providing a way to handle errors without exceptions.
  */
 export type Result<TSuccess, TError = never> =
-  Err<TSuccess, TError> | Ok<TSuccess, TError>;
+  | Err<TSuccess, TError>
+  | Ok<TSuccess, TError>;
 
 /**
  * A type representing either a successful value of type `TSuccess` or an error of type `TError`.
