@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "commonjs",
+    "module": "nodenext",
     "removeComments": false,
     "strict": true,
     "noImplicitAny": true,
@@ -11,13 +11,15 @@
     "strictPropertyInitialization": false,
     "noImplicitThis": true,
     "alwaysStrict": true,
-    "moduleResolution": "node",
+    "moduleResolution": "nodenext",
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "rootDir": "./src",
     "outDir": "./dist",
-    "declaration": true
+    "declaration": true,
+    "isolatedModules": true,
+    "types": ["jest"]
   },
-  "exclude": ["src/**/*.test.ts", "dist", "tsup.config.ts"]
+  "include": ["src"]
 }

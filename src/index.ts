@@ -3,8 +3,7 @@
  * Similar to Rust's Result type, providing a way to handle errors without exceptions.
  */
 export type Result<TSuccess, TError = never> =
-  | Err<TSuccess, TError>
-  | Ok<TSuccess, TError>;
+  Err<TSuccess, TError> | Ok<TSuccess, TError>;
 
 /**
  * A type representing either a successful value of type `TSuccess` or an error of type `TError`.
@@ -20,6 +19,28 @@ export type AsyncResult<TSuccess, TError = never> = Promise<
 >;
 
 /**
+ * Creates a new `Ok` result containing a success value.
+ * @param value The success value
+ * @returns A `Result` in the `Ok` variant
+ */
+export function ok<TSuccess, TError = never>(
+  value: TSuccess
+): Result<TSuccess, TError> {
+  return new Ok(value);
+}
+
+/**
+ * Creates a new `Err` result containing an error value.
+ * @param error The error value
+ * @returns A `Result` in the `Err` variant
+ */
+export function err<TError, TSuccess = never>(
+  error: TError
+): Result<TSuccess, TError> {
+  return new Err(error);
+}
+
+/**
  * Abstract base class that implements shared functionality for both `Ok` and `Err` variants.
  */
 abstract class BaseResult<TSuccess, TError> {
@@ -32,9 +53,9 @@ abstract class BaseResult<TSuccess, TError> {
     ok: (value: TSuccess) => U;
     err: (error: TError) => U;
   }): U {
-    if (this.isOk()) return options.ok(this.value);
-
-    return options.err((this as unknown as Err<TSuccess, TError>).error);
+    return this.isOk()
+      ? options.ok(this.value)
+      : options.err((this as unknown as Err<TSuccess, TError>).error);
   }
 
   /**
@@ -43,9 +64,9 @@ abstract class BaseResult<TSuccess, TError> {
    * @returns A tuple of `[value, error]` with one element always undefined
    */
   unwrapTuple(): [value: undefined | TSuccess, error: undefined | TError] {
-    if (this.isOk()) return [this.value, undefined];
-
-    return [undefined, (this as unknown as Err<TSuccess, TError>).error];
+    return this.isOk()
+      ? [this.value, undefined]
+      : [undefined, (this as unknown as Err<TSuccess, TError>).error];
   }
 
   /**
@@ -55,9 +76,9 @@ abstract class BaseResult<TSuccess, TError> {
    * @returns A new `Result` with the mapped value if `Ok`, or the original error if `Err`
    */
   map<U>(fn: (value: TSuccess) => U): Result<U, TError> {
-    if (this.isOk()) return new Ok(fn(this.value));
-
-    return this as unknown as Err<U, TError>;
+    return this.isOk()
+      ? new Ok(fn(this.value))
+      : (this as unknown as Err<U, TError>);
   }
 
   /**
@@ -88,9 +109,7 @@ abstract class BaseResult<TSuccess, TError> {
    * @returns The success value or the fallback
    */
   unwrapOr(fallback: TSuccess): TSuccess {
-    if (this.isOk()) return this.value;
-
-    return fallback;
+    return this.isOk() ? this.value : fallback;
   }
 
   /**
@@ -139,26 +158,4 @@ export class ResultError extends Error {
   constructor(message: string) {
     super(message);
   }
-}
-
-/**
- * Creates a new `Ok` result containing a success value.
- * @param value The success value
- * @returns A `Result` in the `Ok` variant
- */
-export function ok<TSuccess, TError = never>(
-  value: TSuccess
-): Result<TSuccess, TError> {
-  return new Ok(value);
-}
-
-/**
- * Creates a new `Err` result containing an error value.
- * @param error The error value
- * @returns A `Result` in the `Err` variant
- */
-export function err<TError, TSuccess = never>(
-  error: TError
-): Result<TSuccess, TError> {
-  return new Err(error);
 }

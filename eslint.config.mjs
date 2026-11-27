@@ -15,7 +15,14 @@ export default tseslint.config(
   unicorn.configs['recommended'],
   {
     rules: {
-      'unicorn/prevent-abbreviations': 'off',
+      // conflicts with the JSDoc style used throughout
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+      // would break the `/** @type {...} */` JSDoc idiom
+      'unicorn/single-line-block-comment-style': 'off',
+      // does not understand TypeScript `this is X` narrowing
+      'unicorn/no-undeclared-class-members': 'off',
+      // `prevent-abbreviations` was renamed; `err`/`fn` are deliberate public names
+      'unicorn/name-replacements': 'off',
       'unicorn/prefer-module': 'off'
     }
   }
