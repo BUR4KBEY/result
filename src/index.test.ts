@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ResultError, Result, err, ok } from './index';
+import { err, ok, type Result, ResultError } from './index';
 
 describe('Result', () => {
   it('should test successful case', () => {
