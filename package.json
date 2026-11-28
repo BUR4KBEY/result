@@ -1,6 +1,6 @@
 {
   "name": "@burakbey/result",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "Rust-inspired Result type for TypeScript, ensuring type-safe success and error states.",
   "author": "BurakBey",
   "license": "MIT",
