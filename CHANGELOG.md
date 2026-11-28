@@ -10,5 +10,5 @@
 
 ### Internal
 
-- Update the toolchain: TypeScript 6, tsup 9, pnpm 12. Tests run on Vitest instead of Jest; Biome replaces ESLint and Prettier.
+- Update the toolchain: TypeScript 7, pnpm 12. tsdown replaces tsup (same published files), tests run on Vitest instead of Jest, and Biome replaces ESLint and Prettier.
 - CI tests on Node.js 22, 24 and 26 with SHA-pinned actions; publishing supports npm trusted publishing (OIDC).
