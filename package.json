@@ -2,7 +2,10 @@
   "name": "@burakbey/result",
   "version": "2.0.0",
   "description": "Rust-inspired Result type for TypeScript, ensuring type-safe success and error states.",
-  "author": "BurakBey",
+  "author": {
+    "name": "BurakBey",
+    "url": "https://burakbey.dev"
+  },
   "license": "MIT",
   "type": "commonjs",
   "engines": {
